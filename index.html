@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI OX 퀴즈 · AI 조련사 자격시험</title>
+<meta name="claude:search" content="초등학생을 위한 AI OX 퀴즈 10문제입니다. 한 문제씩 O 또는 X를 눌러 답하면 정답과 해설이 나오고, 마지막에 맞힌 개수와 조련사 등급을 보여 줍니다. 모눈종이 배경에 굵은 테두리 스티커 그림체와 표정이 바뀌는 로봇 캐릭터가 있는 교실용 퀴즈 게임입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap">
+<style>
+:root{--bg:#FFF7E6;--grid:#EADFC6;--card:#FFFFFF;--ink:#2D2A4A;--sub:#5B5670;--o:#4CB8C4;--x:#FF7A59;--yel:#FFC93C;--mint:#7FD3C9;--good:#2A9D8F;--bad:#E5484D;--soft:#FFF3C4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1C30;--grid:#2C2944;--card:#2A2740;--ink:#F3F0FF;--sub:#C9C3E0;--soft:#3A3352;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1E1C30;--grid:#2C2944;--card:#2A2740;--ink:#F3F0FF;--sub:#C9C3E0;--soft:#3A3352;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 2px,transparent 2px),linear-gradient(90deg,var(--grid) 2px,transparent 2px);background-size:40px 40px;color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:16px}
+.wrap{width:100%;max-width:920px}
+.card{background:var(--card);border:4px solid #2D2A4A;border-radius:28px;box-shadow:6px 8px 0 #2D2A4A;padding:clamp(20px,4vw,40px)}
+h1{font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(44px,8vw,80px);line-height:1.1;margin:8px 0;color:var(--yel);-webkit-text-stroke:3px #2D2A4A;text-shadow:5px 6px 0 #2D2A4A}
+.tag{display:inline-block;background:#9BE3C8;color:#2D2A4A;border:3px solid #2D2A4A;padding:4px 16px;font-weight:700;transform:rotate(-2deg)}
+.btn{font-family:'Jua',sans-serif;font-size:clamp(22px,3.5vw,30px);border:4px solid #2D2A4A;border-radius:999px;padding:12px 36px;background:var(--yel);color:#2D2A4A;box-shadow:4px 5px 0 #2D2A4A;cursor:pointer}
+.btn:active{transform:translate(3px,4px);box-shadow:1px 1px 0 #2D2A4A}
+.top{display:flex;justify-content:space-between;align-items:center;font-family:'Jua',sans-serif;font-size:clamp(20px,3vw,26px);margin-bottom:12px}
+.bar{height:16px;border:3px solid #2D2A4A;border-radius:999px;background:var(--card);overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--o);transition:width .3s}
+.q{display:flex;gap:20px;align-items:center}
+.q p{font-size:clamp(24px,4vw,38px);font-weight:900;line-height:1.4;margin:0;flex:1}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,28px);margin-top:24px}
+.ox button{font-family:'Jua',sans-serif;font-size:clamp(70px,14vw,130px);line-height:1;padding:12px 0;border:4px solid #2D2A4A;border-radius:28px;box-shadow:5px 6px 0 #2D2A4A;cursor:pointer;color:#FFFFFF;-webkit-text-stroke:3px #2D2A4A}
+.ox .o{background:var(--o)}.ox .x{background:var(--x)}
+.ox button:disabled{opacity:.35;cursor:default}
+.ox button.pick{opacity:1;outline:6px solid var(--yel);outline-offset:4px}
+.fb{margin-top:22px;border:4px solid #2D2A4A;border-radius:20px;padding:16px 20px;background:var(--soft)}
+.fb b{font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(26px,4vw,36px)}
+.fb p{margin:6px 0 14px;font-size:clamp(18px,2.6vw,24px);font-weight:700;line-height:1.5}
+.hide{display:none}
+.robot{flex:none;width:clamp(90px,16vw,150px)}
+.center{text-align:center}
+.big{font-family:'Jua',sans-serif;font-size:clamp(60px,12vw,110px);margin:4px 0;color:var(--o);-webkit-text-stroke:3px #2D2A4A}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section id="start" class="card center">
+<span class="tag">AI 조련사 자격시험 · 보너스 문제</span>
+<h1>AI OX 퀴즈</h1>
+<svg class="robot" viewBox="0 0 150 190" aria-hidden="true"><line x1="75" y1="20" x2="75" y2="44" stroke="#2D2A4A" stroke-width="5" stroke-linecap="round"/><circle cx="75" cy="16" r="11" fill="#FF7A59" stroke="#2D2A4A" stroke-width="4"/><rect x="14" y="44" width="122" height="94" rx="34" fill="#7FD3C9" stroke="#2D2A4A" stroke-width="5"/><rect x="32" y="62" width="86" height="58" rx="22" fill="#FFFDF5" stroke="#2D2A4A" stroke-width="4"/><circle cx="58" cy="88" r="7" fill="#2D2A4A"/><circle cx="92" cy="88" r="7" fill="#2D2A4A"/><path d="M64 102 Q75 112 86 102" fill="none" stroke="#2D2A4A" stroke-width="4" stroke-linecap="round"/><rect x="38" y="142" width="74" height="44" rx="18" fill="#FFC93C" stroke="#2D2A4A" stroke-width="5"/></svg>
+<p style="font-size:clamp(18px,2.6vw,24px);font-weight:700">10문제! 맞으면 O, 틀리면 X를 골라 보세요.</p>
+<button class="btn" id="go">퀴즈 시작!</button>
+</section>
+
+<section id="play" class="card hide">
+<div class="top"><span id="num">1 / 10</span><span id="score">맞힌 개수 0</span></div>
+<div class="bar"><i id="prog" style="width:0%"></i></div>
+<div class="q">
+<svg class="robot" viewBox="0 0 150 190" aria-hidden="true"><line x1="75" y1="20" x2="75" y2="44" stroke="#2D2A4A" stroke-width="5" stroke-linecap="round"/><circle cx="75" cy="16" r="11" fill="#FF7A59" stroke="#2D2A4A" stroke-width="4"/><rect x="14" y="44" width="122" height="94" rx="34" fill="#7FD3C9" stroke="#2D2A4A" stroke-width="5"/><rect x="32" y="62" width="86" height="58" rx="22" fill="#FFFDF5" stroke="#2D2A4A" stroke-width="4"/><g id="face"></g><rect x="38" y="142" width="74" height="44" rx="18" fill="#FFC93C" stroke="#2D2A4A" stroke-width="5"/></svg>
+<p id="qtext"></p>
+</div>
+<div class="ox"><button class="o" data-a="O" aria-label="O, 맞아요">O</button><button class="x" data-a="X" aria-label="X, 틀려요">X</button></div>
+<div id="fb" class="fb hide"><b id="verdict"></b><p id="exp"></p><button class="btn" id="next">다음 문제</button></div>
+</section>
+
+<section id="end" class="card center hide">
+<span class="tag">퀴즈 결과</span>
+<p class="big" id="final"></p>
+<h1 id="grade" style="font-size:clamp(36px,6vw,60px)"></h1>
+<p id="msg" style="font-size:clamp(18px,2.6vw,24px);font-weight:700"></p>
+<button class="btn" id="again">다시 하기</button>
+</section>
+</main>
+<script>
+const Q=[
+['AI는 사람이 보여 준 사진이나 글을 보고 배운다.','O','AI는 많은 자료(데이터)를 보고 규칙을 찾아내며 배워요.'],
+['AI는 태어날 때부터 세상의 모든 것을 알고 있다.','X','AI도 배우기 전에는 아무것도 몰라요. 보여 준 것만 알아요.'],
+['고양이 사진을 딱 1장만 보여 줘도 AI는 고양이를 완벽하게 알아본다.','X','사진이 적으면 AI가 쉽게 헷갈려요. 여러 모습을 많이 보여 줘야 해요.'],
+['AI가 한 번도 본 적 없는 모양은 틀리게 맞힐 수 있다.','O','AI 속이기 챌린지에서 봤죠? AI는 많이 본 모양으로 맞혀요.'],
+['AI가 알려 준 내용은 언제나 100% 정답이다.','X','AI도 그럴듯하게 틀릴 수 있어요. 그래서 다시 확인하는 습관이 중요해요.'],
+['AI는 진짜처럼 보이는 가짜 사진을 만들 수 있다.','O','그래서 사진을 볼 때도 “진짜일까?” 한 번 더 생각해야 해요.'],
+['AI가 그려 준 그림을 내가 그린 것처럼 대회에 내도 된다.','X','AI의 도움을 받았다면 솔직하게 밝혀야 해요.'],
+['AI 챗봇에게 우리 집 주소나 전화번호를 알려 줘도 괜찮다.','X','이름, 주소, 전화번호 같은 개인정보는 AI에게도 알려 주지 않아요.'],
+['번역기나 음성 비서처럼 우리가 쓰는 물건에도 AI가 들어 있다.','O','AI는 이미 우리 생활 곳곳에서 쓰이고 있어요.'],
+['AI의 대답이 이상하면 책이나 선생님께 한 번 더 확인하는 것이 좋다.','O','AI 탐정의 수칙, “한 번 더 확인하기”!']];
+const F={n:'<circle cx="58" cy="88" r="7" fill="#2D2A4A"/><circle cx="92" cy="88" r="7" fill="#2D2A4A"/><path d="M64 102 Q75 112 86 102" fill="none" stroke="#2D2A4A" stroke-width="4" stroke-linecap="round"/>',
+h:'<path d="M50 90 Q58 80 66 90M84 90 Q92 80 100 90" fill="none" stroke="#2D2A4A" stroke-width="5" stroke-linecap="round"/><path d="M60 100 Q75 118 90 100Z" fill="#FF7A59" stroke="#2D2A4A" stroke-width="4" stroke-linejoin="round"/>',
+c:'<path d="M50 82l14 12M64 82l-14 12M86 82l14 12M100 82l-14 12" stroke="#2D2A4A" stroke-width="4" stroke-linecap="round"/><path d="M62 106 q7 -6 13 0 t13 0" fill="none" stroke="#2D2A4A" stroke-width="4" stroke-linecap="round"/>'};
+const $=id=>document.getElementById(id),btns=[...document.querySelectorAll('.ox button')];
+let i=0,score=0;
+function show(s){['start','play','end'].forEach(k=>$(k).classList.toggle('hide',k!==s))}
+function load(){$('num').textContent=(i+1)+' / '+Q.length;$('score').textContent='맞힌 개수 '+score;$('prog').style.width=(i/Q.length*100)+'%';
+$('qtext').textContent=Q[i][0];$('face').innerHTML=F.n;$('fb').classList.add('hide');btns.forEach(b=>{b.disabled=false;b.classList.remove('pick')})}
+btns.forEach(b=>b.onclick=()=>{const ok=b.dataset.a===Q[i][1];if(ok)score++;
+btns.forEach(x=>{x.disabled=true});b.classList.add('pick');$('face').innerHTML=ok?F.h:F.c;
+$('verdict').textContent=(ok?'정답이에요! ':'아쉬워요! ')+'정답은 '+Q[i][1];$('verdict').style.color=ok?'var(--good)':'var(--bad)';
+$('exp').textContent=Q[i][2];$('score').textContent='맞힌 개수 '+score;$('next').textContent=i===Q.length-1?'결과 보기':'다음 문제';$('fb').classList.remove('hide');$('next').focus()});
+$('next').onclick=()=>{i++;if(i<Q.length)load();else end()};
+function end(){const g=score===10?['AI 조련사 마스터','완벽해요! AI를 다루는 진짜 전문가예요.']:score>=7?['AI 조련사','대단해요! 조금만 더 하면 마스터!']:score>=4?['AI 훈련생','좋아요! 틀린 문제를 다시 살펴볼까요?']:['AI 새싹 조련사','괜찮아요! 오늘 배운 걸로 다시 도전!'];
+$('final').textContent=score+' / '+Q.length;$('grade').textContent=g[0];$('msg').textContent=g[1];show('end')}
+function begin(){i=0;score=0;load();show('play')}
+$('go').onclick=begin;$('again').onclick=begin;
+</script>
+</body>
+</html>
